@@ -1,1 +1,16 @@
-@import 'tailwindcss'
+@import 'tailwindcss';
+
+@layer utilities {
+ .rounded-img{
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: grayscale(40%);
+  width: 30%;
+ }
+ @media (max-width:768px){
+   .rounded-img{
+    width: 50%;
+   }
+ }
+}
