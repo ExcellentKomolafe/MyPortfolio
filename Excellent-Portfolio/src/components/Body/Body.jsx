@@ -12,18 +12,18 @@ function Body() {
   return (
     <>
       <div
-        className="w-full mt-22 "
+        className="w-full mt-40 "
         ref={introRef}
         style={{
           opacity: introVeiw ? 1 : 0,
-          transform: introVeiw ? "translateY(0)" : "translateY(30px)",
+          transform: introVeiw ? "translateX(0)" : "translateX(-100px)",
           transition: "all 0.6s ease-out",
         }}
       >
         <img
           src={profilePic}
           alt="profile pic"
-          className="rounded-img mx-auto grayscale-10 transition-all"
+          className="rounded-img mx-auto transition-all"
         />
         <button className="mx-auto block my-6  py-3 px-4 rounded-2xl border shadow-sm cursor-pointer">
           Frontend Developer
@@ -71,7 +71,7 @@ function Body() {
           desTitle="Ilearn Academy"
           des="A study website for a client, it main aim is to provide access to exams past questions using aloc API"
           Link={
-            <a href="https://ilearnacademyprototype.netlify.app/">View Site</a>
+            <a href="https://ilearnacademyprototype.netlify.app/" target="_blank">View Site</a>
           }
         />
         <br />
