@@ -4,6 +4,7 @@ import ProjectCard from "./ProjectCard";
 import AboutMe from "./AboutMe";
 import Contact from "./Contact";
 import IlearnAcademy from "../../assets/ilearnAcademy.png";
+import HagioCare from "../../assets/HagioCare.png"
 function Body() {
   const { ref: introRef, inView: introVeiw } = useInView({ threshold: 0.2 });
   const { ref: projectRef, inView: projectVeiw } = useInView({
@@ -71,7 +72,26 @@ function Body() {
           desTitle="Ilearn Academy"
           des="A study website for a client, it main aim is to provide access to exams past questions using aloc API"
           Link={
-            <a href="https://ilearnacademyprototype.netlify.app/" target="_blank">View Site</a>
+            <a
+              href="https://ilearnacademyprototype.netlify.app/"
+              target="_blank"
+            >
+              View Site
+            </a>
+          }
+        />
+
+        <ProjectCard
+          imgURL={HagioCare}
+          desTitle="Ilearn Academy"
+          des="A study website for a client, it main aim is to provide access to exams past questions using aloc API"
+          Link={
+            <a
+              href="https://excell-ent.github.io/HagioCare"
+              target="_blank"
+            >
+              View Site
+            </a>
           }
         />
         <br />

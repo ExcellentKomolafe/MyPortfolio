@@ -47,7 +47,7 @@ export default function Contact() {
     <form
       name="contact"
       onSubmit={handleSubmit}
-      className=" py-4 rounded-xl -2xl sm:mb-30 items-center px-2 sm:max-w-3/5 w-4/5  mx-auto space-y-5 shadow-2xl"
+      className=" py-4 rounded-xl -2xl sm:mb-30 items-center px-2 sm:max-w-2/5 sm:max-h-full max-w-4/5  mx-auto space-y-5 shadow-2xl bg-linear-to-br from-pink-300/10 to-sky-600/10  backdrop-blur-2xl"
       id="contact"
       ref={ref}
       style={{
