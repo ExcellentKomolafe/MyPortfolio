@@ -83,8 +83,8 @@ function Body() {
 
         <ProjectCard
           imgURL={HagioCare}
-          desTitle="Ilearn Academy"
-          des="A study website for a client, it main aim is to provide access to exams past questions using aloc API"
+          desTitle="HagioCare"
+          des="A  website built to create awareness about Hygiene, I collaborated with a few others in create this website"
           Link={
             <a
               href="https://excell-ent.github.io/HagioCare"
