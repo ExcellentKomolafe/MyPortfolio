@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 
 export default function Contact() {
@@ -8,17 +8,29 @@ export default function Contact() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    if (!success) return;
+    const timer = setTimeout(() => setSuccess(false), 3000);
+    return () => clearTimeout(timer);
+  }, [success]);
+
+  useEffect(() => {
+    if (!error) return;
+    const timer = setTimeout(() => setError(false), 3000);
+    return () => clearTimeout(timer);
+  }, [error]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    setError(null);
+    setError(false);
     setSuccess(false);
     const formData = { name, email, message };
 
     try {
-      const url = "https://myportfolio-qge6.onrender.com/api/contact";
+      const url = "https://formspree.io/f/xjkazzlr";
       const response = await fetch(url, {
         method: "POST",
         headers: {
@@ -26,9 +38,8 @@ export default function Contact() {
         },
         body: JSON.stringify(formData),
       });
-      if (!response.ok) {
-        throw new Error(`${response.status}`);
-      }
+      if (!response.ok) throw new Error(`${response.status}`);
+      
       if (response.ok) {
         setName("");
         setEmail("");
@@ -37,7 +48,7 @@ export default function Contact() {
       }
     } catch (error) {
       console.error("Submit error:", error);
-      setError("Failed to send message. Please try again or email directly.");
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -47,7 +58,7 @@ export default function Contact() {
     <form
       name="contact"
       onSubmit={handleSubmit}
-      className=" py-4 rounded-xl -2xl sm:mb-30 items-center px-2 sm:max-w-2/5 sm:max-h-full max-w-4/5  mx-auto space-y-5 shadow-2xl bg-linear-to-br from-pink-300/10 to-sky-600/10  backdrop-blur-2xl"
+      className=" py-4 rounded-xl -2xl sm:mb-30 items-center px-2 sm:max-h-full w-4/5 lg:w-3/5  mx-auto space-y-5 shadow-2xl bg-linear-to-br from-pink-300/10 to-sky-600/10  backdrop-blur-2xl"
       id="contact"
       ref={ref}
       style={{
@@ -58,8 +69,7 @@ export default function Contact() {
       method="POST"
     >
       <h2 className="text-3xl text-center my-3">Get In Touch</h2>
-      
-   
+
       <input
         className="border py-1 px-2 w-9/10 rounded-lg block mx-auto"
         type="text"
@@ -103,11 +113,12 @@ export default function Contact() {
       </button>
 
       {success && (
-        <div className="" style={{ color: "green" }}>
+        <div className=" text-center text-green-600">
           Message sent successfully!
         </div>
       )}
-      {error && <div style={{ color: "red" }}>{error}</div>}
+
+      {error && <div className=" text-center text-red-600">Something went wrong. Try again.</div>}
     </form>
   );
 }
